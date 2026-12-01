@@ -36,10 +36,10 @@ Each `feat` commit includes the tests for what it adds.
 **Goal:** a public GitHub repo whose Go module builds, lints and tests green in CI, with main protected and merge commits enforced.
 
 **Tasks**
-- [ ] Record the SPEC §12 decisions on main as `docs: resolve open decisions` (first-session prompt), before creating the repo.
+- [x] Record the SPEC §12 decisions on main as `docs: resolve open decisions` (first-session prompt), before creating the repo.
 - [x] Check prerequisites and record the versions in PROGRESS: `go version`, `git --version`, `gh auth status`, `jq --version`, `make --version`, and `bwrap --version` (it may be missing until Phase 6).
-- [ ] Create the GitHub repo and push main, using the confirmed name: `gh repo create vetkit --public --source . --remote origin --push`.
-- [ ] Allow merge commits only: `gh repo edit --enable-merge-commit --enable-squash-merge=false --enable-rebase-merge=false --delete-branch-on-merge`.
+- [x] Create the GitHub repo and push main, using the confirmed name: `gh repo create vetkit --public --source . --remote origin --push`.
+- [x] Allow merge commits only: `gh repo edit --enable-merge-commit --enable-squash-merge=false --enable-rebase-merge=false --delete-branch-on-merge`.
 - [x] `git switch -c phase-0-scaffold`
 - [x] `go mod init "github.com/$(gh api user --jq .login)/vetkit"`, then `go mod edit -go=1.26.0`.
 - [x] `cmd/vetkit/main.go`:
@@ -60,8 +60,8 @@ Each `feat` commit includes the tests for what it adds.
   - CHANGELOG.md: Keep a Changelog, with an `Unreleased` section
   - `.editorconfig`
 - [x] `docs/adr/0002-use-stdlib-flag-for-the-cli.md` from the template.
-- [ ] Push, open the PR, and wait for CI to pass.
-- [ ] Protect main. CI must have passed once first, so GitHub knows the `ci` check:
+- [x] Push, open the PR, and wait for CI to pass.
+- [x] Protect main. CI must have passed once first, so GitHub knows the `ci` check:
   ```bash
   gh api -X PUT "repos/{owner}/{repo}/branches/main/protection" --input - <<'EOF'
   {"required_status_checks":{"strict":true,"contexts":["ci"]},"enforce_admins":true,"required_pull_request_reviews":null,"restrictions":null,"allow_force_pushes":false,"allow_deletions":false}
@@ -436,7 +436,7 @@ Each `feat` commit includes the tests for what it adds.
   - write `npm/bin/vetkit.js` and `scripts/npm-pack.mjs` (SPEC §10.6);
   - test them against the snapshot: install the packed tarballs into a temp prefix and run `vetkit version` (AC5.4);
   - write `docs/adr/0005-ship-npm-packages-without-install-scripts.md`.
-- [ ] Clean-machine test:
+- [x] Clean-machine test:
   1. `docker run --rm -it -v "$PWD/dist:/dist:ro" ubuntu:24.04 bash`
   2. Install `ca-certificates`.
   3. `mkdir -p ~/.local/bin && tar -xzf /dist/vetkit_linux_amd64.tar.gz -C ~/.local/bin vetkit`
