@@ -13,7 +13,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // Default safety limits (CLAUDE.md).

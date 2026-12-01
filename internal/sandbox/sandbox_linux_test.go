@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/natnex/vetkit/internal/testutil"
+	"github.com/nahoomg/vetkit/internal/testutil"
 )
 
 func needSandbox(t *testing.T) {

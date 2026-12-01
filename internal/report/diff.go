@@ -5,8 +5,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/natnex/vetkit/internal/lock"
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/lock"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // WriteDiff renders `vetkit diff` text output (SPEC §4.7). Added and

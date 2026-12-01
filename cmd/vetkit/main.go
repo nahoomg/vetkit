@@ -7,7 +7,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/natnex/vetkit/internal/cli"
+	"github.com/nahoomg/vetkit/internal/cli"
 )
 
 var version, commit, date = "dev", "none", "unknown"

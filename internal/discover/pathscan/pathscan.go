@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/natnex/vetkit/internal/discover/claudecode"
-	"github.com/natnex/vetkit/internal/discover/codex"
-	"github.com/natnex/vetkit/internal/discover/common"
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/discover/claudecode"
+	"github.com/nahoomg/vetkit/internal/discover/codex"
+	"github.com/nahoomg/vetkit/internal/discover/common"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // Kind is what a path was detected as.

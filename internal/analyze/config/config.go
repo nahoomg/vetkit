@@ -14,7 +14,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // Analyzer implements the config rules.

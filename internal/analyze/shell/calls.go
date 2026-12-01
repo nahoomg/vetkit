@@ -8,7 +8,7 @@ import (
 
 	"mvdan.cc/sh/v3/syntax"
 
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // nonReading commands take paths without reading the file contents.

@@ -6,10 +6,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/natnex/vetkit/internal/analyze"
-	"github.com/natnex/vetkit/internal/lock"
-	"github.com/natnex/vetkit/internal/model"
-	"github.com/natnex/vetkit/internal/report"
+	"github.com/nahoomg/vetkit/internal/analyze"
+	"github.com/nahoomg/vetkit/internal/lock"
+	"github.com/nahoomg/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/report"
 )
 
 type lockTarget struct {

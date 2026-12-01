@@ -10,12 +10,12 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/natnex/vetkit/internal/discover/claudecode"
-	"github.com/natnex/vetkit/internal/discover/codex"
-	"github.com/natnex/vetkit/internal/discover/common"
-	"github.com/natnex/vetkit/internal/discover/openclaw"
-	"github.com/natnex/vetkit/internal/discover/pathscan"
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/discover/claudecode"
+	"github.com/nahoomg/vetkit/internal/discover/codex"
+	"github.com/nahoomg/vetkit/internal/discover/common"
+	"github.com/nahoomg/vetkit/internal/discover/openclaw"
+	"github.com/nahoomg/vetkit/internal/discover/pathscan"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // ErrNothingReadable means none of the requested paths could be read.

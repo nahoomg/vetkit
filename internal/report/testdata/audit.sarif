@@ -7,7 +7,7 @@
         "driver": {
           "name": "vetkit",
           "version": "1.0.0",
-          "informationUri": "https://github.com/natnex/vetkit",
+          "informationUri": "https://github.com/nahoomg/vetkit",
           "rules": [
             {
               "id": "VK101",

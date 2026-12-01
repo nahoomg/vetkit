@@ -11,11 +11,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/natnex/vetkit/internal/analyze"
-	"github.com/natnex/vetkit/internal/config"
-	"github.com/natnex/vetkit/internal/discover"
-	"github.com/natnex/vetkit/internal/discover/common"
-	"github.com/natnex/vetkit/internal/testutil"
+	"github.com/nahoomg/vetkit/internal/analyze"
+	"github.com/nahoomg/vetkit/internal/config"
+	"github.com/nahoomg/vetkit/internal/discover"
+	"github.com/nahoomg/vetkit/internal/discover/common"
+	"github.com/nahoomg/vetkit/internal/testutil"
 )
 
 func TestAC5_1_DemoFindings(t *testing.T) {

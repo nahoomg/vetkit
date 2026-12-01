@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 func BenchmarkShellCommand(b *testing.B) {

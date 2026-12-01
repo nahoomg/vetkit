@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 func analyze(origin, src string) []model.Finding {

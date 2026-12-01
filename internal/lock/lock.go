@@ -15,10 +15,10 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/natnex/vetkit/internal/analyze"
-	"github.com/natnex/vetkit/internal/discover"
-	"github.com/natnex/vetkit/internal/discover/common"
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/analyze"
+	"github.com/nahoomg/vetkit/internal/discover"
+	"github.com/nahoomg/vetkit/internal/discover/common"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // Version is the lockfile format version.

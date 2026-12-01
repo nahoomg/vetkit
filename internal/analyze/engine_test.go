@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	vkconfig "github.com/natnex/vetkit/internal/config"
-	"github.com/natnex/vetkit/internal/discover/common"
-	"github.com/natnex/vetkit/internal/model"
-	"github.com/natnex/vetkit/internal/testutil"
+	vkconfig "github.com/nahoomg/vetkit/internal/config"
+	"github.com/nahoomg/vetkit/internal/discover/common"
+	"github.com/nahoomg/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/testutil"
 )
 
 func skillComponent(t *testing.T, files map[string]string) model.Component {

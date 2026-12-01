@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/natnex/vetkit/internal/discover"
-	"github.com/natnex/vetkit/internal/discover/common"
-	"github.com/natnex/vetkit/internal/model"
-	"github.com/natnex/vetkit/internal/report"
-	"github.com/natnex/vetkit/internal/sandbox"
+	"github.com/nahoomg/vetkit/internal/discover"
+	"github.com/nahoomg/vetkit/internal/discover/common"
+	"github.com/nahoomg/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/report"
+	"github.com/nahoomg/vetkit/internal/sandbox"
 )
 
 // envFlags collects repeated --env KEY=VALUE flags.

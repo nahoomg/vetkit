@@ -40,8 +40,8 @@ function main() {
   const common = {
     version: opts.version,
     license: "MIT",
-    homepage: "https://github.com/natnex/vetkit",
-    repository: { type: "git", url: "git+https://github.com/natnex/vetkit.git" },
+    homepage: "https://github.com/nahoomg/vetkit",
+    repository: { type: "git", url: "git+https://github.com/nahoomg/vetkit.git" },
   };
   const optional = {};
   const dirs = [];

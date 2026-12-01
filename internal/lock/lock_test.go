@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/natnex/vetkit/internal/discover/common"
-	"github.com/natnex/vetkit/internal/model"
-	"github.com/natnex/vetkit/internal/testutil"
+	"github.com/nahoomg/vetkit/internal/discover/common"
+	"github.com/nahoomg/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/testutil"
 )
 
 func TestDigestIgnoresSkippedDirs(t *testing.T) {

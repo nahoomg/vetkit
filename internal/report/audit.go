@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/natnex/vetkit/internal/analyze"
-	"github.com/natnex/vetkit/internal/discover/common"
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/analyze"
+	"github.com/nahoomg/vetkit/internal/discover/common"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // Audit is everything an audit report shows.

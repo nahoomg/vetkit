@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/natnex/vetkit/internal/discover/common"
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/discover/common"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // IsPluginDir reports whether dir looks like a Claude Code plugin (SPEC §4.2.5).

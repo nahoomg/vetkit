@@ -16,7 +16,7 @@ No LLM calls, no cloud service, no telemetry.
 ## 60-second quickstart
 
 ```bash
-mkdir -p ~/.local/bin && curl -fsSL https://github.com/natnex/vetkit/releases/latest/download/vetkit_linux_amd64.tar.gz | tar -xz -C ~/.local/bin vetkit
+mkdir -p ~/.local/bin && curl -fsSL https://github.com/nahoomg/vetkit/releases/latest/download/vetkit_linux_amd64.tar.gz | tar -xz -C ~/.local/bin vetkit
 ```
 
 ```bash
@@ -40,7 +40,7 @@ vetkit run 'claude-code:plugin/prettier-plus@acme:hook:PostToolUse/Write|Edit/0f
 Other ways to install:
 
 - npm: `npx vetkit audit`
-- Go: `go install github.com/natnex/vetkit/cmd/vetkit@latest`
+- Go: `go install github.com/nahoomg/vetkit/cmd/vetkit@latest`
 - Verified: download the archive and `checksums.txt`, run `sha256sum --check --ignore-missing checksums.txt`, then extract.
 
 ## Commands
@@ -137,7 +137,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: curl -fsSL https://github.com/natnex/vetkit/releases/latest/download/vetkit_linux_amd64.tar.gz | tar -xz vetkit
+      - run: curl -fsSL https://github.com/nahoomg/vetkit/releases/latest/download/vetkit_linux_amd64.tar.gz | tar -xz vetkit
       - run: ./vetkit diff --format sarif > vetkit.sarif
       - if: always()
         uses: github/codeql-action/upload-sarif@v4

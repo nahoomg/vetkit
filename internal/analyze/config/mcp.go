@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // secretPatterns are token shapes that shouldn't sit in plain text (SPEC §5.6).

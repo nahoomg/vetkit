@@ -7,11 +7,11 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // RepoURL is the informationUri in SARIF output.
-const RepoURL = "https://github.com/natnex/vetkit"
+const RepoURL = "https://github.com/nahoomg/vetkit"
 
 // SARIF 2.1.0 document types (SPEC §4.8).
 type (

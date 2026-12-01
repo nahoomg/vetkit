@@ -13,13 +13,13 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/natnex/vetkit/internal/analyze/config"
-	"github.com/natnex/vetkit/internal/analyze/script"
-	"github.com/natnex/vetkit/internal/analyze/shell"
-	"github.com/natnex/vetkit/internal/analyze/text"
-	vkconfig "github.com/natnex/vetkit/internal/config"
-	"github.com/natnex/vetkit/internal/discover"
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/analyze/config"
+	"github.com/nahoomg/vetkit/internal/analyze/script"
+	"github.com/nahoomg/vetkit/internal/analyze/shell"
+	"github.com/nahoomg/vetkit/internal/analyze/text"
+	vkconfig "github.com/nahoomg/vetkit/internal/config"
+	"github.com/nahoomg/vetkit/internal/discover"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // Analyzer judges one component.

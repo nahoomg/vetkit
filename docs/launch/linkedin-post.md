@@ -11,4 +11,4 @@ I built vetkit, an open-source CLI that shows what those extensions can do befor
 
 It's local, MIT-licensed, and makes no LLM or network calls. Try `vetkit demo`, it takes 30 seconds.
 
-https://github.com/natnex/vetkit
+https://github.com/nahoomg/vetkit

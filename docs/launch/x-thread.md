@@ -10,4 +10,4 @@
 
 5/ `vetkit lock` pins what you approved. When an update adds a hook or a network capability, `vetkit diff` fails CI and uploads SARIF to GitHub code scanning.
 
-6/ Local, MIT, no LLM calls, no telemetry. Claude Code, Codex and OpenClaw. `vetkit demo` takes 30 seconds: https://github.com/natnex/vetkit
+6/ Local, MIT, no LLM calls, no telemetry. Claude Code, Codex and OpenClaw. `vetkit demo` takes 30 seconds: https://github.com/nahoomg/vetkit

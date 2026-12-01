@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/natnex/vetkit/internal/demo"
-	"github.com/natnex/vetkit/internal/testutil"
+	"github.com/nahoomg/vetkit/internal/demo"
+	"github.com/nahoomg/vetkit/internal/testutil"
 )
 
 func vk(t *testing.T, args ...string) (string, string, int) {

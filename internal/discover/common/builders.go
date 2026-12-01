@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // Skill builds the component for a skill folder: SKILL.md plus every file in

@@ -13,10 +13,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/natnex/vetkit/internal/config"
-	"github.com/natnex/vetkit/internal/discover"
-	"github.com/natnex/vetkit/internal/lock"
-	"github.com/natnex/vetkit/internal/sandbox"
+	"github.com/nahoomg/vetkit/internal/config"
+	"github.com/nahoomg/vetkit/internal/discover"
+	"github.com/nahoomg/vetkit/internal/lock"
+	"github.com/nahoomg/vetkit/internal/sandbox"
 )
 
 // Exit codes (SPEC §4.1).

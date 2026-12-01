@@ -4,8 +4,8 @@ package openclaw
 import (
 	"path/filepath"
 
-	"github.com/natnex/vetkit/internal/discover/common"
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/discover/common"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // Env describes where to look.

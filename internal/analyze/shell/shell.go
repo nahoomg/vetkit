@@ -16,7 +16,7 @@ import (
 
 	"mvdan.cc/sh/v3/syntax"
 
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // InlineFunc analyzes inline Python or JavaScript (python -c, node -e).

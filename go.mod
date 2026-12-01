@@ -1,4 +1,4 @@
-module github.com/natnex/vetkit
+module github.com/nahoomg/vetkit
 
 go 1.26.0
 

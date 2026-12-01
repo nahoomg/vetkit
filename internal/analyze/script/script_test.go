@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/natnex/vetkit/internal/analyze/shell"
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/analyze/shell"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 func analyzer() *Analyzer {

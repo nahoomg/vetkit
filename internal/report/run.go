@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/natnex/vetkit/internal/sandbox"
+	"github.com/nahoomg/vetkit/internal/sandbox"
 )
 
 // WriteRun renders a run report (SPEC §4.10).

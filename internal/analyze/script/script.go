@@ -9,8 +9,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/natnex/vetkit/internal/analyze/shell"
-	"github.com/natnex/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/analyze/shell"
+	"github.com/nahoomg/vetkit/internal/model"
 )
 
 // ShellFunc analyzes a shell command string or argv found in a script.

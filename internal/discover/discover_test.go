@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/natnex/vetkit/internal/discover"
-	"github.com/natnex/vetkit/internal/discover/common"
-	"github.com/natnex/vetkit/internal/discover/pathscan"
-	"github.com/natnex/vetkit/internal/model"
-	"github.com/natnex/vetkit/internal/testutil"
+	"github.com/nahoomg/vetkit/internal/discover"
+	"github.com/nahoomg/vetkit/internal/discover/common"
+	"github.com/nahoomg/vetkit/internal/discover/pathscan"
+	"github.com/nahoomg/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/testutil"
 )
 
 func run(t *testing.T, opt discover.Options) discover.Inventory {

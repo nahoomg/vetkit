@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/natnex/vetkit/internal/model"
-	"github.com/natnex/vetkit/internal/testutil"
+	"github.com/nahoomg/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/testutil"
 )
 
 func notFound(string) (string, error) { return "", errors.New("not found") }

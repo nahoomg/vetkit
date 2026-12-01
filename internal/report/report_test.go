@@ -11,13 +11,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/natnex/vetkit/internal/analyze"
-	"github.com/natnex/vetkit/internal/config"
-	"github.com/natnex/vetkit/internal/demo"
-	"github.com/natnex/vetkit/internal/discover"
-	"github.com/natnex/vetkit/internal/model"
-	"github.com/natnex/vetkit/internal/report"
-	"github.com/natnex/vetkit/internal/testutil"
+	"github.com/nahoomg/vetkit/internal/analyze"
+	"github.com/nahoomg/vetkit/internal/config"
+	"github.com/nahoomg/vetkit/internal/demo"
+	"github.com/nahoomg/vetkit/internal/discover"
+	"github.com/nahoomg/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/report"
+	"github.com/nahoomg/vetkit/internal/testutil"
 )
 
 var update = flag.Bool("update", false, "rewrite golden files")

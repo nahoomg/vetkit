@@ -23,3 +23,7 @@ Append one entry per session, newest at the bottom. Keep each entry short and fa
 - **Open issues:** this machine loads AppArmor's `bwrap-userns-restrict-patched` profile, so DNS logging is unavailable here (`doctor` says `sandbox: ready (DNS logging unavailable)`); DNS assertions skip with a logged reason. The README GIF (`docs/vetkit.gif`) isn't recorded: VHS, ttyd and ffmpeg aren't installed. The clean-machine Docker test didn't run: the user isn't in the `docker` group.
 - **Usage:** the session did not end because of plan limits.
 - **Exact next step:** confirm the GitHub login and npm scope (SPEC §12), then `gh repo create vetkit --public --source . --remote origin --push`, protect main once CI has run, record the GIF with `vhs demo/vetkit.tape`, run the clean-machine test, rename `Unreleased` in CHANGELOG, and tag v1.0.0.
+
+### 2026-12-01 — Phase 0: resolve open decisions — session 2
+- **Done:** the GitHub login is `nahoomg` (from `gh api user`), so the module path, README, SPEC, npm wrapper and SARIF `informationUri` now use `github.com/nahoomg/vetkit`; LICENSE names `nahom`. The npm scope is still open.
+- **Exact next step:** create `nahoomg/vetkit`, push main, run CI once on a PR, then protect main.

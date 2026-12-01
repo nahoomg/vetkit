@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/natnex/vetkit/internal/model"
-	"github.com/natnex/vetkit/internal/testutil"
+	"github.com/nahoomg/vetkit/internal/model"
+	"github.com/nahoomg/vetkit/internal/testutil"
 )
 
 func analyzeFile(t *testing.T, name, content string) []model.Finding {
