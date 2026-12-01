@@ -46,3 +46,9 @@ Binding port 53 needs `--uid 0 --gid 0 --cap-add CAP_NET_BIND_SERVICE`.
 - Observations are evidence from one run. Code can detect the sandbox or delay its behaviour, and the README says so.
 - Tools that ignore proxy variables are visible only through DNS. Raw IP connections fail without a log line.
 - The sandboxed command sees uid 0 inside a user namespace; that isn't root on the host.
+
+## Implementation notes (2026-12-01)
+- **Capability drop.** The init clears the effective, permitted and inheritable sets and sets `no_new_privs` with `syscall.AllThreadsSyscall`. When cgo is linked in (the default `go build` on Linux, because of `net`), `AllThreadsSyscall` returns `ENOTSUP`; the init then drops on its own locked OS thread, which is the thread that starts the target, so the target still runs with `CapEff` 0. The report says so if both paths fail.
+- **DNS logging under AppArmor.** With an AppArmor `bwrap-userns-restrict` profile loaded (seen as `bwrap-userns-restrict-patched` on a Zorin OS 18 / Ubuntu 24.04 base), binding port 53 inside the sandbox fails even with every capability. `vetkit doctor` reports `sandbox: ready (DNS logging unavailable)`, the proxy and canaries still work, and the DNS assertions in the sandbox tests are skipped with a logged reason.
+- **Never bind the real home.** A component or project root that equals or contains the home directory is never bound into the sandbox, so the fake home can't be bypassed.
+- **Timeouts.** bwrap starts in its own process group; on timeout vetkit sends SIGTERM to the group, then SIGKILL after 2 s. `--die-with-parent` and the PID namespace take the sandboxed processes down with it.
