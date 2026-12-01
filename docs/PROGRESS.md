@@ -27,3 +27,10 @@ Append one entry per session, newest at the bottom. Keep each entry short and fa
 ### 2026-12-01 — Phase 0: resolve open decisions — session 2
 - **Done:** the GitHub login is `nahoomg` (from `gh api user`), so the module path, README, SPEC, npm wrapper and SARIF `informationUri` now use `github.com/nahoomg/vetkit`; LICENSE names `nahom`. The npm scope is still open.
 - **Exact next step:** create `nahoomg/vetkit`, push main, run CI once on a PR, then protect main.
+
+### 2026-12-01 — Phase 0: GitHub setup — session 2
+- **Done:** created the public repo `nahoomg/vetkit` and pushed main; merge commits only, branches deleted on merge; main protected (required check `ci`, admins enforced, no force pushes or deletions).
+- **Verification:** CI run 46635892222 passed every job: lint, test (1.26.x), test (1.27.x), sandbox, ci.
+- **Deviations from the spec:** the first CI run was on the push to main, not a PR, because all phases were already committed locally.
+- **Open issues:** README GIF, clean-machine Docker test and npm scope are still open.
+- **Exact next step:** record the GIF, run the clean-machine test, pick the npm scope, then rename `Unreleased` in CHANGELOG and tag v1.0.0 with the human's approval.
