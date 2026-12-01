@@ -1,0 +1,13 @@
+# Build output and local tools
+/bin/
+/dist/
+coverage.out
+
+# Local agent state and the handoff file
+.claude/state/
+.claude/settings.local.json
+handoff.md
+
+# Secrets (tests create .env fixtures at runtime in temp dirs, never in the repo)
+.env
+.env.*
