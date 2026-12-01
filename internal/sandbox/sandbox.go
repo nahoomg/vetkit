@@ -38,6 +38,9 @@ const (
     (add the same line to /etc/sysctl.d/60-apparmor-namespace.conf to keep it after a reboot)`
 )
 
+// TranscriptPlaceholder is replaced in Spec.Event by the transcript path.
+const TranscriptPlaceholder = "@@VETKIT_TRANSCRIPT@@"
+
 // Bind is an extra bind mount.
 type Bind struct {
 	Src, Dst string

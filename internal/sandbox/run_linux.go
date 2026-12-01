@@ -238,9 +238,6 @@ func Run(ctx context.Context, spec Spec) (Report, error) {
 	return rep, nil
 }
 
-// TranscriptPlaceholder is replaced in Spec.Event by the transcript path.
-const TranscriptPlaceholder = "@@VETKIT_TRANSCRIPT@@"
-
 func filterWrites(ws []Write, transcript, home string) []Write {
 	rel := "~/" + strings.TrimPrefix(transcript, home+"/")
 	var out []Write
