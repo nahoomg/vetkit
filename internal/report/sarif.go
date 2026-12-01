@@ -129,7 +129,7 @@ func WriteSARIF(w io.Writer, version string, comps []model.Component, findings [
 		}
 		sum := sha256.Sum256([]byte(f.Rule + "\x00" + f.Component + "\x00" + snippet))
 		r := sarifResult{
-			RuleID: f.Rule, Level: level, Message: sarifText{Text: msg},
+			RuleID: f.Rule, Level: level, Message: sarifText{Text: Sanitize(msg)},
 			Locations: []sarifLocation{{PhysicalLocation: sarifPhysical{
 				ArtifactLocation: sarifArtifact{URI: uri, URIBaseID: base},
 				Region:           sarifRegion{StartLine: line, StartColumn: col},

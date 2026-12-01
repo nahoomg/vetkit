@@ -75,7 +75,12 @@ func Digest(c model.Component) (string, map[string]string, error) {
 	return hex.EncodeToString(sum[:]), files, nil
 }
 
+// relPath is relative to the component's own root (a skill or plugin
+// folder) when it has one, else to the scan root.
 func relPath(c model.Component, f string) string {
+	if c.Root != "" && common.Within(f, c.Root) {
+		return common.Display(f, c.Root, "")
+	}
 	return common.Display(f, c.Base, "")
 }
 

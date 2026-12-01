@@ -44,7 +44,7 @@ func MaskSecret(v string) string {
 	if len(v) <= 8 {
 		return "…"
 	}
-	return v[:6] + "…"
+	return v[:4] + "…"
 }
 
 func (a *Analyzer) mcp(c *model.Component) []model.Finding {

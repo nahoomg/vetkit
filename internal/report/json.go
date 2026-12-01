@@ -104,10 +104,11 @@ func BuildJSON(a Audit) JSONAudit {
 		ev := make([]model.Evidence, len(f.Evidence))
 		for i, e := range f.Evidence {
 			e.File = paths.Rel(f.Component, e.File)
+			e.Snippet, e.Note = Sanitize(e.Snippet), Sanitize(e.Note)
 			ev[i] = e
 		}
 		doc.Findings = append(doc.Findings, JSONFinding{
-			Rule: f.Rule, Severity: f.Severity.String(), Component: f.Component, Title: f.Title, Detail: f.Detail,
+			Rule: f.Rule, Severity: f.Severity.String(), Component: f.Component, Title: Sanitize(f.Title), Detail: Sanitize(f.Detail),
 			Capabilities: nonNil(model.CapabilityStrings(f.Capabilities)), Evidence: ev,
 			Suppressed: f.Suppressed, SuppressReason: f.SuppressReason,
 		})

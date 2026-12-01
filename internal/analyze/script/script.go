@@ -127,7 +127,7 @@ var (
 	pyRead     = regexp.MustCompile(`\bopen\s*\(|read_text\s*\(|read_bytes\s*\(|Path\s*\(`)
 	pyEnvDump  = regexp.MustCompile(`dict\s*\(\s*os\.environ\s*\)|os\.environ\.copy\s*\(\s*\)|json\.dumps\s*\(\s*os\.environ|\*\*os\.environ|os\.environ\.items\s*\(\s*\)`)
 	pyNet      = regexp.MustCompile(`\b(import\s+(requests|urllib|httpx|aiohttp|http\.client|socket)\b|from\s+(requests|urllib|httpx|aiohttp|http\.client|http|socket)\b\s+import|requests\.\w+\s*\(|httpx\.\w+\s*\(|aiohttp\.|http\.client\.|urlopen\s*\(|\.connect\s*\(\s*\()`)
-	pyWrite    = regexp.MustCompile(`\bopen\s*\([^)]*,\s*["'][wa]b?\+?["']|write_text\s*\(|write_bytes\s*\(`)
+	pyWrite    = regexp.MustCompile(`\bopen\s*\(.*,\s*["'][wa]b?\+?["']|write_text\s*\(|write_bytes\s*\(`)
 	pySystem   = regexp.MustCompile(`\bos\.(system|popen)\s*\(`)
 	pySubproc  = regexp.MustCompile(`\bsubprocess\.(run|call|check_call|check_output|Popen|getoutput|getstatusoutput)\s*\(`)
 	strLitRe   = regexp.MustCompile(`'''[\s\S]*?'''|"""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|` + "`(?:[^`\\\\]|\\\\.)*`")
@@ -363,6 +363,8 @@ func expandUser(lit string) string {
 		return lit
 	case strings.HasPrefix(lit, "$HOME/"), strings.HasPrefix(lit, "${HOME}/"):
 		return "~/" + lit[strings.IndexByte(lit, '/')+1:]
+	case strings.HasPrefix(lit, "/."):
+		return "~" + lit // os.homedir() + '/.zshrc'
 	case strings.HasPrefix(lit, "/") || strings.HasPrefix(lit, "."):
 		if strings.HasPrefix(lit, ".") && !strings.HasPrefix(lit, "./") && !strings.HasPrefix(lit, "../") {
 			return "~/" + lit // os.path.join(home, ".aws/credentials")

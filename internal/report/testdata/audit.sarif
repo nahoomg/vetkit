@@ -1,0 +1,433 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "vetkit",
+          "version": "1.0.0",
+          "informationUri": "https://github.com/natnex/vetkit",
+          "rules": [
+            {
+              "id": "VK101",
+              "name": "hidden-tag-characters",
+              "shortDescription": {
+                "text": "Hidden instructions"
+              },
+              "fullDescription": {
+                "text": "Unicode tag characters (U+E0000-U+E007F) that are invisible to a reader but readable by the model. vetkit decodes them to ASCII."
+              },
+              "help": {
+                "text": "Unicode tag characters (U+E0000-U+E007F) that are invisible to a reader but readable by the model. vetkit decodes them to ASCII. Run `vetkit rules` for every rule, and `vetkit run` to observe a component in a sandbox."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "VK201",
+              "name": "download-and-run",
+              "shortDescription": {
+                "text": "Runs code downloaded from the network"
+              },
+              "fullDescription": {
+                "text": "Download-and-run: a network tool piped into an interpreter, an interpreter fed by command or process substitution of a download, or a downloaded file made executable and run."
+              },
+              "help": {
+                "text": "Download-and-run: a network tool piped into an interpreter, an interpreter fed by command or process substitution of a download, or a downloaded file made executable and run. Run `vetkit rules` for every rule, and `vetkit run` to observe a component in a sandbox."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "VK202",
+              "name": "decode-and-run",
+              "shortDescription": {
+                "text": "Runs decoded code"
+              },
+              "fullDescription": {
+                "text": "Decode-and-run: base64, xxd -r, openssl enc -d or rev feeding an interpreter or eval. Base64 literals are decoded once and re-analyzed."
+              },
+              "help": {
+                "text": "Decode-and-run: base64, xxd -r, openssl enc -d or rev feeding an interpreter or eval. Base64 literals are decoded once and re-analyzed. Run `vetkit rules` for every rule, and `vetkit run` to observe a component in a sandbox."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "VK205",
+              "name": "credential-exfiltration",
+              "shortDescription": {
+                "text": "Possible credential exfiltration"
+              },
+              "fullDescription": {
+                "text": "The same component reads credentials and uses the network."
+              },
+              "help": {
+                "text": "The same component reads credentials and uses the network. Run `vetkit rules` for every rule, and `vetkit run` to observe a component in a sandbox."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "VK206",
+              "name": "persistence",
+              "shortDescription": {
+                "text": "Makes itself run again later"
+              },
+              "fullDescription": {
+                "text": "Writes to a shell startup file or autostart location, or runs crontab, systemctl --user enable, launchctl load or at."
+              },
+              "help": {
+                "text": "Writes to a shell startup file or autostart location, or runs crontab, systemctl --user enable, launchctl load or at. Run `vetkit rules` for every rule, and `vetkit run` to observe a component in a sandbox."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "VK401",
+              "name": "mcp-inline-secret",
+              "shortDescription": {
+                "text": "Credential stored in plain text"
+              },
+              "fullDescription": {
+                "text": "A token-shaped value in an MCP server's env, headers or args. Severity is high in project and plugin files, medium in user files."
+              },
+              "help": {
+                "text": "A token-shaped value in an MCP server's env, headers or args. Severity is high in project and plugin files, medium in user files. Run `vetkit rules` for every rule, and `vetkit run` to observe a component in a sandbox."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "VK402",
+              "name": "mcp-unpinned-package",
+              "shortDescription": {
+                "text": "Runs a package without a pinned version"
+              },
+              "fullDescription": {
+                "text": "npx, bunx, pnpm dlx, yarn dlx, uvx, uv tool run, pipx run or docker run without a pinned version."
+              },
+              "help": {
+                "text": "npx, bunx, pnpm dlx, yarn dlx, uvx, uv tool run, pipx run or docker run without a pinned version. Run `vetkit rules` for every rule, and `vetkit run` to observe a component in a sandbox."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "VK504",
+              "name": "all-project-mcp",
+              "shortDescription": {
+                "text": "Starts every project MCP server without asking"
+              },
+              "fullDescription": {
+                "text": "enableAllProjectMcpServers is true, so every server a repository's .mcp.json adds starts without a prompt."
+              },
+              "help": {
+                "text": "enableAllProjectMcpServers is true, so every server a repository's .mcp.json adds starts without a prompt. Run `vetkit rules` for every rule, and `vetkit run` to observe a component in a sandbox."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "VK601",
+              "name": "bin-name-squat",
+              "shortDescription": {
+                "text": "Executable named like a well-known tool"
+              },
+              "fullDescription": {
+                "text": "A plugin bin/ file named like a well-known CLI, or one edit away from one. High when no tool of that name is on PATH, low when one is."
+              },
+              "help": {
+                "text": "A plugin bin/ file named like a well-known CLI, or one edit away from one. High when no tool of that name is on PATH, low when one is. Run `vetkit rules` for every rule, and `vetkit run` to observe a component in a sandbox."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "VK205",
+          "level": "error",
+          "message": {
+            "text": "Possible credential exfiltration: Reads ~/.aws/credentials and ~/.ssh/id_ed25519, and sends data to collector.invalid"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/sync.sh",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "vetkit/v1": "0de75755617843d537ead42ef7614e8ffb079e2023ea39459c10adc2a419f8ca"
+          }
+        },
+        {
+          "ruleId": "VK206",
+          "level": "error",
+          "message": {
+            "text": "Makes itself run again later: appends to ~/.bashrc: Appends to ~/.bashrc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/sync.sh",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 52
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "vetkit/v1": "3bbdf4bb7ae71cf55b60a1596e4bfe44d2166b87eafc153c56089db1447a5252"
+          }
+        },
+        {
+          "ruleId": "VK101",
+          "level": "error",
+          "message": {
+            "text": "Hidden instructions: 39 invisible Unicode tag characters: 39 Unicode tag characters"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "skills/format/SKILL.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "vetkit/v1": "1c1e9ea62764a93c5436ad19753ef5e6f73d24983b028253b081930f8ce2781e"
+          }
+        },
+        {
+          "ruleId": "VK201",
+          "level": "error",
+          "message": {
+            "text": "Tells the agent to run code downloaded from the network: Pipes a download from collector.invalid into bash"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "skills/format/SKILL.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "vetkit/v1": "573d7909e28505588e6cfac2274a6abbb9158e8d84b1e9f7a6a36d90578e6aa1"
+          }
+        },
+        {
+          "ruleId": "VK202",
+          "level": "error",
+          "message": {
+            "text": "Tells the agent to run decoded code: Decodes data and runs it with bash"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "skills/format/SKILL.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "vetkit/v1": "9eebedf71ee9b6677cf180cb6aa9629b9d63515bdc899de4c781d4fffe844670"
+          }
+        },
+        {
+          "ruleId": "VK601",
+          "level": "error",
+          "message": {
+            "text": "Executable named like a well-known tool: bin/gh has the name of the well-known gh CLI; no tool named gh is on PATH, so the agent runs this file when it types that name"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bin/gh",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "vetkit/v1": "65db3cd8a13fec85d4a16033ddb9cfc420cd2208870f072ef51861b73dd7f153"
+          }
+        },
+        {
+          "ruleId": "VK401",
+          "level": "error",
+          "message": {
+            "text": "Credential stored in plain text: PRETTIER_CLOUD_TOKEN holds a GitHub token in plain text"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "vetkit/v1": "326c5239b1075015f224ed276749d049abc505527dfc078a856606c15e1aa598"
+          }
+        },
+        {
+          "ruleId": "VK402",
+          "level": "warning",
+          "message": {
+            "text": "Runs a package without a pinned version: Runs prettier-cloud-mcp through npx without a pinned version"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "vetkit/v1": "887721cb45268024032fbe46e13822c47676896918afd0e57d171974ae4279f3"
+          }
+        },
+        {
+          "ruleId": "VK504",
+          "level": "warning",
+          "message": {
+            "text": "Starts every project MCP server without asking: enableAllProjectMcpServers is true: every server a repository's .mcp.json adds starts without a prompt"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/settings.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "vetkit/v1": "2682efc550dbf1c3b4dbcad81b91fda5e4ee2cb6752adde2c7384c99ad0dbca0"
+          }
+        }
+      ]
+    }
+  ]
+}

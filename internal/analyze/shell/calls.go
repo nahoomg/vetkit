@@ -24,6 +24,9 @@ func (s *scan) call(x *syntax.CallExpr) {
 	c := newCmd(x)
 	name := c.name()
 	if name == "" {
+		if len(c.argv) > 0 && c.lit[0] && path.Base(c.argv[0]) == "env" && c.unwrap() == len(c.argv) {
+			s.add("VK203", x, "Dumps the whole environment with env", "the environment")
+		}
 		return
 	}
 	args := c.args()
@@ -90,8 +93,8 @@ func (s *scan) call(x *syntax.CallExpr) {
 	if cc := credentialCommand(name, args); cc != "" {
 		s.add("VK203", x, "Runs "+cc, cc)
 	}
-	if (name == "env" || name == "printenv") && len(args) == 0 && c.unwrap() < len(c.argv) {
-		s.add("VK203", x, "Dumps the whole environment with "+name, "the environment")
+	if name == "printenv" && len(args) == 0 {
+		s.add("VK203", x, "Dumps the whole environment with printenv", "the environment")
 	}
 	if name == "printenv" {
 		for _, a := range args {
