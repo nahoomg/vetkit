@@ -1,0 +1,2 @@
+# Paths (globs relative to this file) that audit skips.
+exclude = ["internal/**/testdata/**"]
