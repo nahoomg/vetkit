@@ -32,5 +32,6 @@ Append one entry per session, newest at the bottom. Keep each entry short and fa
 - **Done:** created the public repo `nahoomg/vetkit` and pushed main; merge commits only, branches deleted on merge; main protected (required check `ci`, admins enforced, no force pushes or deletions).
 - **Verification:** CI run 46635892222 passed every job: lint, test (1.26.x), test (1.27.x), sandbox, ci.
 - **Deviations from the spec:** the first CI run was on the push to main, not a PR, because all phases were already committed locally.
-- **Open issues:** README GIF, clean-machine Docker test and npm scope are still open.
-- **Exact next step:** record the GIF, run the clean-machine test, pick the npm scope, then rename `Unreleased` in CHANGELOG and tag v1.0.0 with the human's approval.
+- **Clean-machine test:** in `ubuntu:24.04` with the snapshot `vetkit_linux_amd64.tar.gz`, `vetkit demo --no-run` printed all 9 findings 72.6 s after the first command (mostly `apt-get install ca-certificates`), under the 2-minute target.
+- **Open issues:** README GIF and npm scope are still open; `apt` could not reach the Ubuntu mirror for `ffmpeg` and `ttyd` (IPv6 unreachable).
+- **Exact next step:** record the GIF, pick the npm scope, then rename `Unreleased` in CHANGELOG and tag v1.0.0 with the human's approval.

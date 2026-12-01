@@ -436,7 +436,7 @@ Each `feat` commit includes the tests for what it adds.
   - write `npm/bin/vetkit.js` and `scripts/npm-pack.mjs` (SPEC §10.6);
   - test them against the snapshot: install the packed tarballs into a temp prefix and run `vetkit version` (AC5.4);
   - write `docs/adr/0005-ship-npm-packages-without-install-scripts.md`.
-- [ ] Clean-machine test:
+- [x] Clean-machine test:
   1. `docker run --rm -it -v "$PWD/dist:/dist:ro" ubuntu:24.04 bash`
   2. Install `ca-certificates`.
   3. `mkdir -p ~/.local/bin && tar -xzf /dist/vetkit_linux_amd64.tar.gz -C ~/.local/bin vetkit`
