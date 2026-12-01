@@ -1,0 +1,20 @@
+version: "2"
+linters:
+  default: standard
+  enable:
+    - errorlint
+    - gocritic
+    - gosec
+    - misspell
+    - noctx
+    - unconvert
+    - unparam
+  settings:
+    gosec:
+      excludes:
+        - G204 # vetkit runs bwrap and, inside it, the command under test, on purpose.
+        - G304 # File paths come from discovery and the user's arguments.
+formatters:
+  enable:
+    - gofumpt
+    - goimports
