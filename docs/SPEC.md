@@ -1379,7 +1379,7 @@ changelog:
 1. Map `process.platform` and `process.arch` to a package name.
 2. Find the binary with `require.resolve`.
 3. Run it with `spawnSync` and `stdio: "inherit"`, then exit with its status.
-4. If no package matches, print `No prebuilt vetkit binary for <platform>-<arch>. Install with: go install github.com/<owner>/vetkit/cmd/vetkit@latest` and exit 1.
+4. If no package matches, print `No prebuilt vetkit binary for <platform>-<arch>. Install with: go install github.com/natnex/vetkit/cmd/vetkit@latest` and exit 1.
 
 **Build script (`scripts/npm-pack.mjs`)**
 - Node 18+, no dependencies. Flags: `--scope`, `--version`, `--dist dist` and `--publish`.
@@ -1408,23 +1408,23 @@ changelog:
 **Release binary (one step):**
 
 ```bash
-mkdir -p ~/.local/bin && curl -fsSL https://github.com/<owner>/vetkit/releases/latest/download/vetkit_linux_amd64.tar.gz | tar -xz -C ~/.local/bin vetkit
+mkdir -p ~/.local/bin && curl -fsSL https://github.com/natnex/vetkit/releases/latest/download/vetkit_linux_amd64.tar.gz | tar -xz -C ~/.local/bin vetkit
 ```
 
 **npm:** `npx vetkit audit`.
 
-**Go toolchain:** `go install github.com/<owner>/vetkit/cmd/vetkit@latest`.
+**Go toolchain:** `go install github.com/natnex/vetkit/cmd/vetkit@latest`.
 
 **Verified install (README):** download the archive and `checksums.txt`, run `sha256sum --check --ignore-missing checksums.txt`, then extract.
 
-`<owner>` is the GitHub login, and `<npm-scope>` is the npm username. The first session replaces both throughout this file (§12).
+`natnex` is the GitHub login, and `<npm-scope>` is the npm username. The first session replaces both throughout this file (§12).
 
 ## 12. Decisions to confirm in the first session
 1. **Name: `vetkit`.** "Skillguard" is taken many times over, and one "SkillGuard" was documented as malware.
    - Checked on Nov 30, 2026: `vetkit` is free on npm and barely used on GitHub.
    - Other free npm names: `canarykit` and `hookvet`.
    - Confirm the GitHub repo name is free under your account. If you pick another name, change every occurrence before Phase 0.
-2. **GitHub owner.** It comes from `gh api user --jq .login`. Replace every `<owner>`. The repo is public.
+2. **GitHub owner.** It comes from `gh api user --jq .login`. Replace every `natnex`. The repo is public.
 3. **npm.** Either give your npm username (replaces `<npm-scope>`) and plan to publish from your machine on Dec 15, or cut npm (§3.5, item 1).
 4. **Ubuntu 24.04 fix** (only if your machine runs it): the AppArmor profile or the sysctl, chosen before Phase 6. Record the choice in PROGRESS.
 

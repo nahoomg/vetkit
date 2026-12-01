@@ -37,29 +37,29 @@ Each `feat` commit includes the tests for what it adds.
 
 **Tasks**
 - [ ] Record the SPEC §12 decisions on main as `docs: resolve open decisions` (first-session prompt), before creating the repo.
-- [ ] Check prerequisites and record the versions in PROGRESS: `go version`, `git --version`, `gh auth status`, `jq --version`, `make --version`, and `bwrap --version` (it may be missing until Phase 6).
+- [x] Check prerequisites and record the versions in PROGRESS: `go version`, `git --version`, `gh auth status`, `jq --version`, `make --version`, and `bwrap --version` (it may be missing until Phase 6).
 - [ ] Create the GitHub repo and push main, using the confirmed name: `gh repo create vetkit --public --source . --remote origin --push`.
 - [ ] Allow merge commits only: `gh repo edit --enable-merge-commit --enable-squash-merge=false --enable-rebase-merge=false --delete-branch-on-merge`.
-- [ ] `git switch -c phase-0-scaffold`
-- [ ] `go mod init "github.com/$(gh api user --jq .login)/vetkit"`, then `go mod edit -go=1.26.0`.
-- [ ] `cmd/vetkit/main.go`:
+- [x] `git switch -c phase-0-scaffold`
+- [x] `go mod init "github.com/$(gh api user --jq .login)/vetkit"`, then `go mod edit -go=1.26.0`.
+- [x] `cmd/vetkit/main.go`:
   - `var version, commit, date = "dev", "none", "unknown"`;
   - `ctx` from `signal.NotifyContext` (SIGINT, SIGTERM);
   - `os.Exit(cli.Run(ctx, os.Args[1:], cli.IO{In: os.Stdin, Out: os.Stdout, Err: os.Stderr}, cli.BuildInfo{Version: version, Commit: commit, Date: date}))`.
-- [ ] `internal/cli`:
+- [x] `internal/cli`:
   - `Run(ctx, args, stdio IO, build BuildInfo) int`;
   - a `version` subcommand printing `vetkit dev (commit none, built unknown)`;
   - usage text;
   - exit 2 for unknown commands.
-- [ ] Add these exactly as written in the SPEC: `Makefile` (§10.3) and `.golangci.yml` (§10.2).
-- [ ] Add `.github/workflows/ci.yml` (§10.4) without the `sandbox` job, with `needs: [lint, test]` and a matching `ci` step.
-- [ ] Docs and repo files:
+- [x] Add these exactly as written in the SPEC: `Makefile` (§10.3) and `.golangci.yml` (§10.2).
+- [x] Add `.github/workflows/ci.yml` (§10.4) without the `sandbox` job, with `needs: [lint, test]` and a matching `ci` step.
+- [x] Docs and repo files:
   - LICENSE: MIT, 2026, with the name from `gh api user --jq '.name // .login'`
   - README stub: a one-sentence pitch and status "in development"
   - CONTRIBUTING.md
   - CHANGELOG.md: Keep a Changelog, with an `Unreleased` section
   - `.editorconfig`
-- [ ] `docs/adr/0002-use-stdlib-flag-for-the-cli.md` from the template.
+- [x] `docs/adr/0002-use-stdlib-flag-for-the-cli.md` from the template.
 - [ ] Push, open the PR, and wait for CI to pass.
 - [ ] Protect main. CI must have passed once first, so GitHub knows the `ci` check:
   ```bash
@@ -99,23 +99,23 @@ Each `feat` commit includes the tests for what it adds.
 **Goal:** `vetkit ls` lists every Claude Code component and every command it runs, from real file layouts, safely.
 
 **Tasks**
-- [ ] `internal/model`: the types in SPEC §7.2 and the capability constants (§5.1).
-- [ ] `internal/testutil`:
+- [x] `internal/model`: the types in SPEC §7.2 and the capability constants (§5.1).
+- [x] `internal/testutil`:
   - `TempHome(t)`, which sets HOME;
   - builders that write settings, plugins, skills and `installed_plugins.json` layouts.
-- [ ] A safe walker (CLAUDE.md file limits), returning warnings for anything it skips.
-- [ ] Frontmatter parsing with `go.yaml.in/yaml/v4`.
-- [ ] Markdown extraction (SPEC §4.3): `inject` (both forms), `instructed` blocks, `$ ` lines and inline pipe spans, each with its line number.
-- [ ] Claude Code adapter, covering every source in SPEC §4.2.1 and plugin internals in §4.2.2:
+- [x] A safe walker (CLAUDE.md file limits), returning warnings for anything it skips.
+- [x] Frontmatter parsing with `go.yaml.in/yaml/v4`.
+- [x] Markdown extraction (SPEC §4.3): `inject` (both forms), `instructed` blocks, `$ ` lines and inline pipe spans, each with its line number.
+- [x] Claude Code adapter, covering every source in SPEC §4.2.1 and plugin internals in §4.2.2:
   - environment overrides;
   - `installed_plugins.json` and `.orphaned_at`;
   - skills-dir plugins;
   - hook handler types, and shell versus exec form;
   - script references with placeholder substitution;
   - JSON line numbers through `json.Decoder.InputOffset`.
-- [ ] Path detection (SPEC §4.2.5). Codex and OpenClaw-specific config arrives in Phase 4.
-- [ ] Component IDs (SPEC §4.4). Digests arrive in Phase 5.
-- [ ] `vetkit ls [PATH...] [--json]`, as a plain table or JSON.
+- [x] Path detection (SPEC §4.2.5). Codex and OpenClaw-specific config arrives in Phase 4.
+- [x] Component IDs (SPEC §4.4). Digests arrive in Phase 5.
+- [x] `vetkit ls [PATH...] [--json]`, as a plain table or JSON.
 
 **Acceptance criteria:** AC1.1, AC1.2, AC1.3, AC1.4, AC1.5 and AC1.6.
 
@@ -150,20 +150,20 @@ Each `feat` commit includes the tests for what it adds.
 **Goal:** `vetkit audit` produces a designed, safe report with correct exit codes, starting with the hidden-text rules.
 
 **Tasks**
-- [ ] `internal/analyze` engine:
+- [x] `internal/analyze` engine:
   - worker pool;
   - VK205 merge (implemented now, fed by Phase 3);
   - dedupe and ordering (SPEC §5.8);
   - suppressions.
-- [ ] `internal/config`: `.vetkit.toml` loading, merging and validation (SPEC §4.9).
-- [ ] `internal/analyze/text`: VK101–VK104 (SPEC §5.3), including tag-character decoding.
-- [ ] `internal/report`:
+- [x] `internal/config`: `.vetkit.toml` loading, merging and validation (SPEC §4.9).
+- [x] `internal/analyze/text`: VK101–VK104 (SPEC §5.3), including tag-character decoding.
+- [x] `internal/report`:
   - `Sanitize`;
   - the text report, with loading, empty, clean and warning states (SPEC §4.5);
   - JSON output (SPEC §4.6).
-- [ ] `vetkit audit` with `--format text|json`, `--fail-on`, `--all`, `--agents` and `--no-user`, plus the exit codes in SPEC §4.1.
-- [ ] `vetkit rules [--json]`, fed by rule metadata in `internal/model`.
-- [ ] A test proving audit never runs scanned code (AC2.10).
+- [x] `vetkit audit` with `--format text|json`, `--fail-on`, `--all`, `--agents` and `--no-user`, plus the exit codes in SPEC §4.1.
+- [x] `vetkit rules [--json]`, fed by rule metadata in `internal/model`.
+- [x] A test proving audit never runs scanned code (AC2.10).
 
 **Acceptance criteria:** AC2.1, AC2.2, AC2.8, AC2.9, AC2.10 and AC2.11.
 
@@ -201,15 +201,15 @@ Each `feat` commit includes the tests for what it adds.
 **Goal:** vetkit understands what every shell command really runs, and flags risky settings, hooks and plugin executables.
 
 **Tasks**
-- [ ] `internal/analyze/shell`:
+- [x] `internal/analyze/shell`:
   - parse with `mvdan.cc/sh/v3/syntax` (`LangBash`);
   - walk call expressions, pipelines, redirections, command substitutions and process substitutions;
   - implement VK201–VK210 (SPEC §5.4) with the shared lists (§5.2);
   - decode base64 once and re-analyze (VK202).
-- [ ] Argv-form commands (hooks in exec form, MCP, LSP, `notify`) checked by argv.
-- [ ] VK205, fed by shell findings.
-- [ ] `internal/analyze/config`, part 1: VK501–VK506 and VK601–VK604 (SPEC §5.7). VK601 looks names up with `exec.LookPath` against the auditing user's PATH; that only reads PATH and never runs anything.
-- [ ] `docs/adr/0004-parse-shell-with-an-ast.md`.
+- [x] Argv-form commands (hooks in exec form, MCP, LSP, `notify`) checked by argv.
+- [x] VK205, fed by shell findings.
+- [x] `internal/analyze/config`, part 1: VK501–VK506 and VK601–VK604 (SPEC §5.7). VK601 looks names up with `exec.LookPath` against the auditing user's PATH; that only reads PATH and never runs anything.
+- [x] `docs/adr/0004-parse-shell-with-an-ast.md`.
 
 **Acceptance criteria:** AC2.3, AC2.4 and AC2.7.
 
@@ -241,14 +241,14 @@ Each `feat` commit includes the tests for what it adds.
 **Goal:** cover Python and JavaScript, MCP config risks, and the two other agents.
 
 **Tasks**
-- [ ] `internal/analyze/script`:
+- [x] `internal/analyze/script`:
   - VK301–VK306 (SPEC §5.5), with comment stripping and call patterns;
   - shell extraction from `os.system`, `subprocess` and `child_process` literals;
   - `inline-code` from `python -c` and `node -e`.
-- [ ] `internal/analyze/config`, part 2: VK401–VK406 (SPEC §5.6).
-- [ ] Codex adapter (SPEC §4.2.3), using `github.com/BurntSushi/toml` for `config.toml` (MCP, `notify`, inline hooks) plus `hooks.json` and skills.
-- [ ] OpenClaw adapter (SPEC §4.2.4), merging shared skill folders across agents.
-- [ ] Keep this phase's files in `internal/analyze/script/`, `internal/analyze/config/mcp*.go`, `internal/discover/codex/` and `internal/discover/openclaw/`, so it merges cleanly with Phase 5.
+- [x] `internal/analyze/config`, part 2: VK401–VK406 (SPEC §5.6).
+- [x] Codex adapter (SPEC §4.2.3), using `github.com/BurntSushi/toml` for `config.toml` (MCP, `notify`, inline hooks) plus `hooks.json` and skills.
+- [x] OpenClaw adapter (SPEC §4.2.4), merging shared skill folders across agents.
+- [x] Keep this phase's files in `internal/analyze/script/`, `internal/analyze/config/mcp*.go`, `internal/discover/codex/` and `internal/discover/openclaw/`, so it merges cleanly with Phase 5.
 
 **Acceptance criteria:** AC2.5, AC2.6, AC1.7 and AC1.8.
 
@@ -279,15 +279,15 @@ Each `feat` commit includes the tests for what it adds.
 **Goal:** approvals that stick, changes that show, and CI output GitHub understands.
 
 **Tasks**
-- [ ] `internal/lock`:
+- [x] `internal/lock`:
   - `Digest` (SPEC §4.4);
   - `Build`;
   - deterministic `Write` and `Read`, rejecting unknown versions;
   - `Diff` (SPEC §4.7).
-- [ ] `vetkit lock [--scope]` and `vetkit diff [--scope] [--format]`, with the text output in SPEC §4.7.
-- [ ] SARIF renderer (SPEC §4.8) for `audit` and `diff`.
-- [ ] `docs/adr/0003-identify-components-and-pin-digests.md`.
-- [ ] Keep this phase's files in `internal/lock/`, `internal/report/sarif*.go` and `internal/cli/lock*.go`, so it merges cleanly with Phase 4.
+- [x] `vetkit lock [--scope]` and `vetkit diff [--scope] [--format]`, with the text output in SPEC §4.7.
+- [x] SARIF renderer (SPEC §4.8) for `audit` and `diff`.
+- [x] `docs/adr/0003-identify-components-and-pin-digests.md`.
+- [x] Keep this phase's files in `internal/lock/`, `internal/report/sarif*.go` and `internal/cli/lock*.go`, so it merges cleanly with Phase 4.
 
 **Acceptance criteria:** AC3.1, AC3.2, AC3.3 and AC3.4.
 
@@ -318,21 +318,21 @@ Each `feat` commit includes the tests for what it adds.
 **Goal:** `vetkit run` shows what a component does, inside a bubblewrap sandbox with canaries.
 
 **Tasks**
-- [ ] `vetkit doctor` (SPEC §6.2), with the failure messages in §6.9.
-- [ ] Run directory, fake home, canaries and token (SPEC §6.3–6.4).
-- [ ] bwrap argv builder (SPEC §6.5), including:
+- [x] `vetkit doctor` (SPEC §6.2), with the failure messages in §6.9.
+- [x] Run directory, fake home, canaries and token (SPEC §6.3–6.4).
+- [x] bwrap argv builder (SPEC §6.5), including:
   - hidden-root binds;
   - project config copies and `.env` masks;
   - resolv.conf symlink handling.
-- [ ] Fresh environment (SPEC §6.6).
-- [ ] `__sandbox-init` (SPEC §6.7): TCP bridge, DNS logger, capability drop on all threads, then exec.
-- [ ] Host observers (SPEC §6.8): proxy, events, inotify watcher, write diff, timeout and process-group kill, output tails, canary leak search.
-- [ ] `vetkit run`:
+- [x] Fresh environment (SPEC §6.6).
+- [x] `__sandbox-init` (SPEC §6.7): TCP bridge, DNS logger, capability drop on all threads, then exec.
+- [x] Host observers (SPEC §6.8): proxy, events, inotify watcher, write diff, timeout and process-group kill, output tails, canary leak search.
+- [x] `vetkit run`:
   - by component (SPEC §6.10, including synthetic events) or `-- COMMAND`;
   - `--root`, `--event`, `--timeout`, `--env`, `--keep` and `--json`;
   - the text and JSON run report (SPEC §4.10).
-- [ ] CI: add the `sandbox` job to `ci.yml` exactly as in SPEC §10.4, and add it to the `ci` job's `needs`.
-- [ ] `docs/adr/0001-observe-extensions-in-a-bubblewrap-sandbox.md`: check it against what you built, and update it if a detail changed.
+- [x] CI: add the `sandbox` job to `ci.yml` exactly as in SPEC §10.4, and add it to the `ci` job's `needs`.
+- [x] `docs/adr/0001-observe-extensions-in-a-bubblewrap-sandbox.md`: check it against what you built, and update it if a detail changed.
 
 **Acceptance criteria:** AC4.1 through AC4.10.
 
@@ -373,12 +373,12 @@ Each `feat` commit includes the tests for what it adds.
 **Goal:** anyone reaches the magic moment in 30 seconds, and the main flow is proven end to end.
 
 **Tasks**
-- [ ] `internal/demo`:
+- [x] `internal/demo`:
   - the fixture writer (SPEC §13.1), generating tag characters, base64 and the token at write time;
   - `demo write DIR` and `demo step add-hook DIR`.
-- [ ] `vetkit demo [--keep] [--no-run]` (SPEC §4.11).
-- [ ] A fixture-inertness test (AC5.3): every script has the guard, and every URL host ends in `.invalid`.
-- [ ] `internal/e2e/e2e_test.go`:
+- [x] `vetkit demo [--keep] [--no-run]` (SPEC §4.11).
+- [x] A fixture-inertness test (AC5.3): every script has the guard, and every URL host ends in `.invalid`.
+- [x] `internal/e2e/e2e_test.go`:
   - build the binary into `t.TempDir()`;
   - run SPEC §13.2 steps 1–9 with a temp HOME, skipping 8–9 with a logged reason when `doctor` isn't ready.
 - [ ] `demo/vetkit.tape` for VHS. Install VHS by following its README; it needs `ttyd` and `ffmpeg`.
@@ -413,26 +413,26 @@ Each `feat` commit includes the tests for what it adds.
 **Goal:** a release that installs in one step and reaches the magic moment in under two minutes on a clean machine.
 
 **Tasks**
-- [ ] Hardening:
+- [x] Hardening:
   - run `go test -race -count=5 ./...`;
   - run SPEC §13.2 by hand;
   - measure the SPEC §8 targets.
 
   Each fix lands first, as its own `fix:` commit with a regression test.
-- [ ] Dogfood: add `.vetkit.toml` excluding `internal/**/testdata/**`. `go run ./cmd/vetkit audit . --fail-on medium` must exit 0, and its output goes in the README.
-- [ ] README, final version:
+- [x] Dogfood: add `.vetkit.toml` excluding `internal/**/testdata/**`. `go run ./cmd/vetkit audit . --fail-on medium` must exit 0, and its output goes in the README.
+- [x] README, final version:
   - a one-sentence pitch and the GIF;
   - a 60-second quickstart: the SPEC §11 one-liner, then `vetkit demo`, `vetkit audit`, `vetkit lock` and `vetkit run`;
   - what vetkit checks (a rule table generated from `vetkit rules --json`);
   - how the sandbox works and its limits (SPEC §6.1), plus the Ubuntu 24.04 note;
   - CI usage with `github/codeql-action/upload-sarif@v4`;
   - configuration, limitations, security note, measured performance and roadmap (SPEC §3.3).
-- [ ] `docs/launch/`, as drafts for the human to edit:
+- [x] `docs/launch/`, as drafts for the human to edit:
   - `demo-script.md`: at most 60 seconds, with the hook in the first 3 seconds
   - `x-thread.md`
   - `linkedin-post.md`
-- [ ] `.goreleaser.yaml` and `.github/workflows/release.yml` exactly as in SPEC §10.5. Install GoReleaser with `go install github.com/goreleaser/goreleaser/v2@latest`, then run `goreleaser check` and `goreleaser release --snapshot --clean`.
-- [ ] npm (unless cut):
+- [x] `.goreleaser.yaml` and `.github/workflows/release.yml` exactly as in SPEC §10.5. Install GoReleaser with `go install github.com/goreleaser/goreleaser/v2@latest`, then run `goreleaser check` and `goreleaser release --snapshot --clean`.
+- [x] npm (unless cut):
   - write `npm/bin/vetkit.js` and `scripts/npm-pack.mjs` (SPEC §10.6);
   - test them against the snapshot: install the packed tarballs into a temp prefix and run `vetkit version` (AC5.4);
   - write `docs/adr/0005-ship-npm-packages-without-install-scripts.md`.
