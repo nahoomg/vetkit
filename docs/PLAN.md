@@ -381,7 +381,7 @@ Each `feat` commit includes the tests for what it adds.
 - [x] `internal/e2e/e2e_test.go`:
   - build the binary into `t.TempDir()`;
   - run SPEC §13.2 steps 1–9 with a temp HOME, skipping 8–9 with a logged reason when `doctor` isn't ready.
-- [ ] `demo/vetkit.tape` for VHS. Install VHS by following its README; it needs `ttyd` and `ffmpeg`.
+- [x] `demo/vetkit.tape` for VHS. Install VHS by following its README; it needs `ttyd` and `ffmpeg`.
   1. Record `vetkit demo` to `demo/out/vetkit.gif`.
   2. Copy the final GIF to `docs/vetkit.gif`.
   3. If VHS can't run here, tell the human; they'll record it by hand.

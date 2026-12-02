@@ -11,3 +11,4 @@ handoff.md
 # Secrets (tests create .env fixtures at runtime in temp dirs, never in the repo)
 .env
 .env.*
+demo/out/
