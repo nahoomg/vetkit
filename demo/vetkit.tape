@@ -1,5 +1,6 @@
 # VHS script for the README GIF: https://github.com/charmbracelet/vhs
 # Run from the repository root after `make build`: vhs demo/vetkit.tape
+# CI records it too: the demo-gif workflow uploads the GIF as an artifact.
 Output demo/out/vetkit.gif
 
 Require vetkit
